@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yandere Dating Mod (Юки) — Скачать мод для Minecraft 1.20.1 Forge</title>
+  <meta name="description" content="Скачать мод Юки (Yandere Dating Mod) для Minecraft Forge 1.20.1: живой ИИ-компаньон, 26 плавных анимаций, 8 свиданий, мини-игры, прокачка навыков, дневник и 11 нарядов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0f1022;
+      --bg-navy: #181934;
+      --card: #232342;
+      --card-inner: #2b2b50;
+      --border: rgba(114, 134, 211, 0.24);
+      --mint: #00f5a0;
+      --cyan: #00d2f5;
+      --blue: #3b5bff;
+      --pink: #ff6b9d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --grad: linear-gradient(95deg, #00f5a0 0%, #00d2f5 48%, #3b5bff 100%);
+      --grad-pink: linear-gradient(95deg, #ff6b9d 0%, #c084fc 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(59, 91, 255, 0.18), transparent 40%),
+                  radial-gradient(circle at 85% 15%, rgba(0, 245, 160, 0.12), transparent 38%),
+                  radial-gradient(circle at 50% 90%, rgba(255, 107, 157, 0.12), transparent 45%),
+                  var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #sakura-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 16, 34, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--grad);
+      box-shadow: 0 0 14px var(--mint);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--mint); }
+    .nav-cta {
+      background: var(--grad);
+      color: #0b1020 !important;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 800 !important;
+      box-shadow: 0 6px 20px rgba(0, 245, 160, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 56px;
+      text-align: center;
+    }
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(35, 35, 66, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+    .pill.pink { color: var(--pink); }
+    .pill.blue { color: var(--cyan); }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--grad);
+      color: #09101d;
+      box-shadow: 0 10px 30px rgba(0, 245, 160, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(0, 245, 160, 0.42); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--mint); color: var(--mint); }
+    .meta-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Stats bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 42px 0 24px;
+    }
+    .stat-card {
+      background: rgba(35, 35, 66, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; right: 0;
+      height: 3px;
+      background: var(--grad);
+    }
+    .stat-num {
+      font-size: 1.85rem;
+      font-weight: 900;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+
+    /* Feature cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(8, 9, 22, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 245, 160, 0.45);
+    }
+    .card-accent {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--grad);
+    }
+    .card-icon {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Downloads Section */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .dl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .dl-card.featured {
+      border-color: rgba(0, 245, 160, 0.55);
+      box-shadow: 0 0 36px rgba(0, 245, 160, 0.12);
+    }
+    .dl-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 245, 160, 0.14);
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+    .dl-badge.classic {
+      background: rgba(255, 107, 157, 0.16);
+      color: var(--pink);
+    }
+    .dl-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 0.91rem;
+      color: #cbd5e1;
+    }
+    .dl-list li::before {
+      content: "✦ ";
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    /* Commands & Controls */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(114, 134, 211, 0.14);
+    }
+    th {
+      background: var(--card-inner);
+      color: var(--mint);
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: rgba(15, 16, 34, 0.75);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    /* Install Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--grad);
+      color: #09101d;
+      border-color: transparent;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--grad);
+      color: #09101d;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .hidden { display: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sakura-canvas"></canvas>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>Yandere Dating Mod · Юки</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#controls">Управление</a>
+        <a href="#install">Установка</a>
+        <a href="#download" class="nav-cta">⬇ Скачать</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill">Minecraft 1.20.1</span>
+        <span class="pill blue">Forge 47.3.0+</span>
+        <span class="pill pink">Полностью на русском</span>
+        <span class="pill">Одиночка + Сервер</span>
+      </div>
+      <h1>
+        Живой компаньон <span class="gradient-text">Юки</span><br />
+        для Minecraft 1.20.1
+      </h1>
+      <p class="hero-sub">
+        ИИ-общение и свобода действий, 26 плавных аниме-анимаций, 8 локаций для свиданий,
+        3 совместные мини-игры, система прокачки навыков, дневник воспоминаний, привал у костра и 11 нарядов.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="downloads/yanderedating-1.0.0.jar" download>
+          ⬇ Скачать полную версию (v1.0.0 · 991 КБ)
+        </a>
+        <a class="btn btn-secondary" href="#download">
+          Все версии (включая без ИИ)
+        </a>
+      </div>
+      <div class="meta-note">
+        Бесплатно · Без вирусов и рекламы · Работает с Embeddium, Oculus и шейдерами
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">26</div>
+          <div class="stat-label">Плавных анимаций</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Локаций для свиданий</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">11</div>
+          <div class="stat-label">Уникальных нарядов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Ветки прокачки навыков</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Совместные мини-игры</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Что умеет <span class="gradient-text">Юки</span></h2>
+        <p>Полноценный мод с неоновым интерфейсом, оптимизированным FPS и поддержкой мультиплеера.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">🧠</span>
+          <h3>Умный ИИ-мозг и помощь в мире</h3>
+          <p>Понимает просьбы в чате: копает шахту до нужной высоты (строит мосты через пропасти и складывает лут в сундук), строит дома, рубит лес, охотится на любых мобов и животных и отдаёт добычу.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">✨</span>
+          <h3>26 выразительных анимаций</h3>
+          <p>Плавные переходы между позами: объятия, танцы, поглаживания, готовка бенто, боевая стойка, реверанс, чтение дневника, воздушный поцелуй, живое моргание и дыхание.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">🎮</span>
+          <h3>3 совместные мини-активности</h3>
+          <p>«Ритм-дуэт» на комбо, «Ловля лепестков сакуры» вместе с Юки и «Чтение сердец» — викторина по эмоциям с неоновым HUD-баннером и наградами.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">📈</span>
+          <h3>Навыки, Дневник и Квесты</h3>
+          <p>4 ветки прокачки (Шахтёр, Строитель, Охотница, Повар) с уровнями 1–10 и перками, личный дневник до 40 воспоминаний и ротируемые квесты в новом экране на клавишу <code>K</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">🌸</span>
+          <h3>8 свиданий и Бутик одежды</h3>
+          <p>Кафе «Сакура», Клуб «Неон», Пикник, Кинотеатр, Пляж, Терраса, Свадебный люкс и Бутик со стилистом (11 костюмов). Временные постройки автоматически исчезают после свидания.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent"></div>
+          <span class="card-icon">🔥</span>
+          <h3>Привал у костра и Мультиплеер</h3>
+          <p>Разбивайте уютный лагерь в любой точке мира командой <code>/yuki picnic</code>. Мод полностью готов к игре с друзьями на выделенных Forge-серверах (exaroton и др.).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="section-head">
+        <h2>Скачать <span class="gradient-text">Yandere Dating Mod</span></h2>
+        <p>Выбери нужную редакцию для Minecraft Forge 1.20.1 — файлы скачиваются напрямую без ожидания.</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-badge">Рекомендуемая · Полная версия</span>
+            <h3>Yandere Dating Mod v1.0.0 (Полная + ИИ)</h3>
+            <ul class="dl-list">
+              <li>ИИ-чат (Gemini API — можно включить/выключить в меню <code>U</code>)</li>
+              <li>26 плавных анимаций и 11 костюмов в Бутике</li>
+              <li>3 мини-игры, 4 ветки навыков, Дневник, Квесты и Привал</li>
+              <li>Охота на любых мобов и животных с подбором лута</li>
+              <li>Неоновый UI, высокий FPS и поддержка серверов exaroton</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="downloads/yanderedating-1.0.0.jar" download>
+            ⬇ Скачать yanderedating-1.0.0.jar (991 КБ)
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="dl-badge classic">Классическая редакция</span>
+            <h3>Yandere Dating Mod (Версия без ИИ)</h3>
+            <ul class="dl-list">
+              <li>Классические скриптовые диалоги и реакции без API-ключей</li>
+              <li>Свидания, объятия, поглаживания, скрытая ревность и 101%</li>
+              <li>Отлично подходит для спокойной одиночной игры</li>
+              <li>Не устанавливать одновременно с полной версией!</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="downloads/yanderedating-bez-ii.jar" download>
+            ⬇ Скачать yanderedating-bez-ii.jar (771 КБ)
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <span class="dl-badge" style="background: rgba(0, 210, 245, 0.16); color: var(--cyan);">Дополнение · Оффлайн голос</span>
+            <h3>Русская нейро-озвучка Юки (Piper)</h3>
+            <ul class="dl-list">
+              <li>Живой женский голос Юки на русском языке без лимитов и API</li>
+              <li>Работает полностью локально на Windows 10 и Windows 11</li>
+              <li>Внутри автоустановщик <code>УСТАНОВИТЬ_ОЗВУЧКУ.bat</code> в 1 клик</li>
+              <li>Устанавливается по желанию поверх полной версии мода</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="downloads/yuki-voice-pack.zip" download>
+            🎙 Скачать озвучку Юки (~58 МБ)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="controls">
+      <div class="section-head">
+        <h2>Управление и <span class="gradient-text">команды</span></h2>
+        <p>Все главные функции открываются прямо в игре за один клик.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Клавиша / Команда</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Shift + ПКМ</code> по Юки</td>
+              <td>Открыть главное неоновое меню Юки (быстрые действия, мини-игры, свидания)</td>
+            </tr>
+            <tr>
+              <td><code>U</code></td>
+              <td>Меню настроек Юки (ИИ-ключ, режим общения, озвучка)</td>
+            </tr>
+            <tr>
+              <td><code>K</code></td>
+              <td>Открыть экран прогресса: Навыки, Дневник воспоминаний и Квесты</td>
+            </tr>
+            <tr>
+              <td><code>/yuki coop &lt;rhythm|petals|quiz|stop&gt;</code></td>
+              <td>Запустить или остановить совместную мини-игру</td>
+            </tr>
+            <tr>
+              <td><code>/yuki hunt &lt;цель&gt;</code></td>
+              <td>Попросить Юки поохотиться на любого моба или животное и принести лут</td>
+            </tr>
+            <tr>
+              <td><code>/yuki picnic</code></td>
+              <td>Разбить временный привал у костра с готовкой и баффами</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>Как <span class="gradient-text">установить</span></h2>
+        <p>Установка занимает меньше одной минуты.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('client', this)">Для одиночной игры</button>
+        <button class="tab-btn" onclick="showTab('server', this)">Для сервера (exaroton / Forge)</button>
+      </div>
+
+      <div id="tab-client" class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Установи Forge 1.20.1</h3>
+          <p>Поставь Minecraft 1.20.1 с ядром <strong>Forge 47.3.0</strong> или новее (подойдёт любой лаунчер).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Положи файл в mods</h3>
+          <p>Открой папку <code>%appdata%\.minecraft\mods</code> и перетащи туда скачанный <code>.jar</code> файл.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Запусти игру!</h3>
+          <p>Заспавнь Юки яйцом призыва из вкладки инвентаря или найди в мире. Жми <code>Shift+ПКМ</code> или <code>U</code>!</p>
+        </div>
+      </div>
+
+      <div id="tab-server" class="steps-grid hidden">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Ядро Forge 1.20.1</h3>
+          <p>Выбери на сервере (например, exaroton) ядро <strong>Forge 1.20.1 (47.3.0+)</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Одинаковый файл везде</h3>
+          <p>Загрузи <code>yanderedating-1.0.0.jar</code> в папку <code>mods</code> на сервере и раздай точно такой же файл всем друзьям.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>ИИ-ключ (по желанию)</h3>
+          <p>Для ИИ-чата закинь <code>config/yanderedating-ai.json</code> на сервер — тогда ИИ заработает у всех игроков сразу.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Yandere Dating Mod (Юки) · Minecraft Forge 1.20.1 · Сделано с любовью ♡
+    </div>
+  </footer>
+
+  <script>
+    function showTab(name, btn) {
+      document.getElementById('tab-client').classList.toggle('hidden', name !== 'client');
+      document.getElementById('tab-server').classList.toggle('hidden', name !== 'server');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Lightweight animated sakura petals
+    const canvas = document.getElementById('sakura-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, petals = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 28; i++) {
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 3 + Math.random() * 4.5,
+        vx: -0.4 + Math.random() * 0.9,
+        vy: 0.6 + Math.random() * 1.1,
+        a: Math.random() * Math.PI * 2,
+        va: (Math.random() - 0.5) * 0.03
+      });
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.a) * 0.35;
+        p.y += p.vy;
+        p.a += p.va;
+        if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+        if (p.x > W + 12) p.x = -12;
+        if (p.x < -12) p.x = W + 12;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        ctx.fillStyle = 'rgba(255, 130, 178, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
